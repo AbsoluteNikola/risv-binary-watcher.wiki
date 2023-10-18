@@ -1,4 +1,6 @@
-# [rpm-showme](https://github.com/minimization/rpm-showme/)
+# rpm-showme
+
+[rpm-showme](https://github.com/minimization/rpm-showme/)
 
 Инструмент позволяет получать все пакеты из системы или из образов для подмана. Есть экспорт результата в svg и dot.
 
