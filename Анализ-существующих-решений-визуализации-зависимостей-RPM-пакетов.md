@@ -25,3 +25,39 @@
 * Визуализирует в dot/svg, из-за чего нельзя скрывать части графа, как и сделать его интерактивным
 
 
+# rpmgraph
+
+[rpmgraph](https://codeberg.org/htgoebel/rpmgraph/)
+
+Позволяет строить граф зависимостей в формате dot. Минималистичный скрипт, алгоритм рекурсивного получения зависимостей:
+```python
+def draw_req(pkg, depth):
+    if pkg in seen or depth >= MAX_DEPTH:
+        return
+    seen.add(pkg)
+    pn =  nodename(pkg)
+
+    print ('%s[label="%s"]' % (pn, pkg))
+    try:
+        req = subprocess.check_output(['rpm', '--query', '--requires', pkg])
+    except:
+        return
+    if not req:
+        contine
+    for req in req.strip().splitlines():
+        req = req.split(None, 1)[0]
+        if '/' in req or '(' in req:
+            continue
+        rn = nodename(req)
+        print ('%s[label="%s"]' % (rn, req))
+        print ('%s -> %s [color=plum]' % (pn, rn))
+        draw_req(req, depth+1)
+```
+
+## Преимущества
+
+Минималистичный, легко понять логику работы
+
+## Недостатки
+
+Не имеет даже внутреннего представления для визуализации
