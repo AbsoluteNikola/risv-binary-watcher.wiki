@@ -5,7 +5,9 @@
 Инструмент позволяет получать все пакеты из системы или из образов для подмана. Есть экспорт результата в svg и dot.
 
 [svg](https://asamalik.fedorapeople.org/showme/fedora-base-image.svg)
+![](https://asamalik.fedorapeople.org/showme/fedora-base-image.svg)
 
+![](https://asamalik.fedorapeople.org/showme/httpd-directed-graph.svg)
 [dot](https://asamalik.fedorapeople.org/showme/httpd-directed-graph.svg)
 
 ## Преимущества
